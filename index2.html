@@ -1,0 +1,1140 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Artist Portfolio — Editorial Minimal</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Editorial Grotesk & Clean Korean Sans Typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500&family=Noto+Sans+KR:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['"Inter"', '"Noto Sans KR"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
+          },
+          colors: {
+            paper: '#FFFFFF',
+            ink: '#111111',
+            muted: '#767676',
+            hairline: '#E8E8E8',
+            surface: '#F7F7F6',
+          },
+          letterSpacing: {
+            tightest: '-0.025em',
+            tighter: '-0.015em',
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    /* Base editorial reset & crisp font rendering */
+    html {
+      scroll-behavior: smooth;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    body {
+      background-color: #FFFFFF;
+      color: #111111;
+      font-feature-settings: "cv02", "cv03", "cv04", "cv11";
+    }
+
+    /* Subtle editorial image hover transition without heavy zoom */
+    .work-card-img {
+      transition: opacity 0.35s cubic-bezier(0.22, 1, 0.36, 1), transform 0.5s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .work-card:hover .work-card-img {
+      opacity: 0.92;
+      transform: scale(1.012);
+    }
+
+    /* Custom subtle scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #FFFFFF;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #D4D4D4;
+      border-radius: 9999px;
+    }
+  </style>
+</head>
+<body class="bg-paper text-ink font-sans selection:bg-ink selection:text-paper min-h-screen flex flex-col">
+
+  <!-- Sticky Minimal Top Header (Overlay on Fullscreen Hero, White on Scroll) -->
+  <header class="fixed top-0 left-0 right-0 z-30 bg-transparent text-paper border-b border-transparent transition-all duration-300" id="site-header">
+    <div class="w-full px-5 sm:px-8 md:px-12 py-5 flex items-baseline justify-between gap-4">
+      <!-- Artist / Studio Wordmark -->
+      <a href="#works" onclick="navigateTo('works'); return false;" class="text-[15px] sm:text-[16px] font-medium tracking-tighter hover:opacity-60 transition-opacity shrink-0">
+        Joormm
+      </a>
+
+      <!-- Minimal Navigation -->
+      <nav aria-label="Primary Navigation" class="flex flex-wrap items-center justify-end gap-4 sm:gap-7 md:gap-8 text-[13px] sm:text-[14px] tracking-tight">
+        <button
+          id="nav-works"
+          onclick="navigateTo('works', true)"
+          class="font-normal hover:opacity-60 transition-opacity cursor-pointer py-1">
+          Works
+        </button>
+<!--
+        <button
+          id="nav-installation"
+          onclick="navigateTo('installation')"
+          class="opacity-70 font-normal hover:opacity-100 transition-opacity cursor-pointer py-1">
+          Installation
+        </button>
+-->
+        <button
+          id="nav-proposition"
+          onclick="navigateTo('proposition')"
+          class="opacity-70 font-normal hover:opacity-100 transition-opacity cursor-pointer py-1">
+          Proposition
+        </button>
+        <button
+          id="nav-statement"
+          onclick="navigateTo('statement')"
+          class="opacity-70 font-normal hover:opacity-100 transition-opacity cursor-pointer py-1">
+          Statement
+        </button>
+        <button
+          id="nav-about"
+          onclick="navigateTo('about')"
+          class="opacity-70 font-normal hover:opacity-100 transition-opacity cursor-pointer py-1">
+          About
+        </button>
+      </nav>
+    </div>
+  </header>
+
+  <!-- VIEW 1: WORKS (FULLSCREEN STUDIO VIDEO HERO + ARCHIVE GRID) -->
+  <div id="view-works" class="block">
+    <!-- Fullscreen Working Process Video Section -->
+    <section id="hero-video-section" class="relative w-full h-screen min-h-[560px] bg-[#161615] overflow-hidden select-none">
+      <video
+        id="hero-video"
+        class="absolute inset-0 w-full h-full object-cover"
+        autoplay
+        muted
+        loop
+        playsinline
+        preload="auto">
+        <source src="./assets/joormm.start.mp4" type="video/mp4" />
+      </video>
+
+      <!-- Subtle Dark Scrim for Crisp Typography Legibility -->
+      <div class="absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-black/45 pointer-events-none"></div>
+
+      <!-- Bottom Minimal Caption & Scroll Indicator -->
+      <div class="relative z-10 h-full w-full px-5 sm:px-8 md:px-12 pb-8 sm:pb-10 flex items-end justify-between text-paper">
+        <div class="space-y-1 max-w-md">
+          <p class="text-[11px] uppercase tracking-[0.14em] text-paper/70">
+            Studio Archive — Process Film
+          </p>
+          <p class="text-[13px] sm:text-[14px] font-normal tracking-tight text-paper/95">
+            Surface Study &amp; Material Notes, Seoul Studio (2026)
+          </p>
+        </div>
+
+        <button
+          onclick="scrollToWorksArchive()"
+          class="group inline-flex items-center gap-2.5 text-[12px] sm:text-[13px] text-paper/85 hover:text-paper transition-colors cursor-pointer py-1">
+          <span>Selected Works</span>
+          <span class="inline-block transform group-hover:translate-y-0.5 transition-transform">↓</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- Main Works Archive Grid Section -->
+    <section id="works-archive-section" class="w-full px-5 sm:px-8 md:px-12 pt-14 sm:pt-20 pb-24">
+      <!-- Subtle Category Filter Bar (Joormm, Folds, Multiplicities) -->
+      <div class="flex flex-wrap items-center justify-between gap-y-3 pb-7 sm:pb-10 border-b border-hairline mb-8 sm:mb-12">
+        <div id="filter-bar" class="flex flex-wrap items-center gap-x-6 gap-y-2 text-[13px] tracking-tight">
+          <!-- Populated dynamically via JS -->
+        </div>
+        <p id="work-count" class="text-[12px] text-muted tabular-nums">
+          02 Selected Works
+        </p>
+      </div>
+
+      <!-- Editorial 2-Column Grid -->
+      <div id="works-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-14 sm:gap-y-20">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+  </div>
+
+  <!-- VIEW 1-B: WORK DETAIL VIEW (FULL-BLEED HERO IMAGE + 2-COLUMN DESCRIPTION & 3 DETAIL IMAGES) -->
+  <div id="view-work-detail" class="hidden">
+    <!-- Top Full-Bleed Artwork Background Hero -->
+    <section id="detail-hero-section" class="relative w-full h-[78vh] sm:h-[88vh] min-h-[520px] bg-[#ECEAE4] overflow-hidden">
+      <img
+        id="detail-hero-image"
+        src=""
+        alt=""
+        class="w-full h-full object-cover object-center"
+      />
+    </section>
+
+    <!-- Bottom Editorial Content: Left Description (Sticky), Right 3 Detail Images -->
+    <section class="w-full px-5 sm:px-8 md:px-12 py-14 sm:py-20 md:py-24">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-12 lg:gap-x-14 items-start">
+        <!-- Left Column: Title, Specs & Description -->
+        <div class="lg:col-span-5 lg:sticky lg:top-28 space-y-8">
+          <div>
+            <button
+              onclick="backToWorksSection()"
+              class="inline-flex items-center gap-2 text-[12px] sm:text-[13px] text-muted hover:text-ink transition-colors cursor-pointer py-1">
+              <span>←</span>
+              <span>Back to Works</span>
+            </button>
+          </div>
+
+          <div class="space-y-2 border-b border-hairline pb-6">
+            <h1 id="detail-title" class="text-[18px] sm:text-[21px] font-normal tracking-tight text-ink"></h1>
+            <p id="detail-meta" class="text-[12.5px] sm:text-[13px] text-muted"></p>
+          </div>
+
+          <div id="detail-description" class="space-y-5 text-[13.5px] sm:text-[14px] leading-[1.85] text-ink/90 font-normal break-keep">
+            <!-- Populated dynamically via JS -->
+          </div>
+        </div>
+
+        <!-- Right Column: 3 Stacked Detail Images -->
+        <div id="detail-images-stack" class="lg:col-span-7 space-y-8 sm:space-y-12">
+          <!-- Populated dynamically via JS -->
+        </div>
+      </div>
+    </section>
+  </div>
+
+  <!-- Main Content Area for Installation, Proposition, Statement & About Views -->
+  <main id="secondary-main" class="hidden flex-1 w-full px-5 sm:px-8 md:px-12 pt-24 sm:pt-28 pb-24">
+
+    <!-- VIEW 2: INSTALLATION (IN SITU & SPATIAL VIEWS) -->
+    <section id="view-installation" class="hidden w-full pt-2 sm:pt-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-y-3 pb-7 sm:pb-10 border-b border-hairline mb-8 sm:mb-12">
+        <div class="space-y-1">
+          <h1 class="text-[15px] sm:text-[16px] font-medium tracking-tight text-ink">Installation</h1>
+          <p class="text-[12px] sm:text-[13px] text-muted">Works in living spaces, architectural interiors, and exhibition contexts</p>
+        </div>
+        <p id="installation-count" class="text-[12px] text-muted tabular-nums">
+          02 Views
+        </p>
+      </div>
+
+      <div id="installation-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-14 sm:gap-y-20">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- VIEW 3: PROPOSITION (CONCEPT STUDIES & UNCOMMISSIONED COLLABORATIONS) -->
+    <section id="view-proposition" class="hidden w-full pt-2 sm:pt-4">
+      <div class="flex flex-wrap items-baseline justify-between gap-y-3 pb-7 sm:pb-10 border-b border-hairline mb-8 sm:mb-12">
+        <div class="space-y-1">
+          <h1 class="text-[15px] sm:text-[16px] font-medium tracking-tight text-ink">Proposition</h1>
+          <p class="text-[12px] sm:text-[13px] text-muted">Material studies and visual propositions exploring object, brand, and spatial collaborations</p>
+        </div>
+        <p id="proposition-count" class="text-[12px] text-muted tabular-nums">
+          02 Studies
+        </p>
+      </div>
+
+      <div id="proposition-grid" class="grid grid-cols-1 md:grid-cols-2 gap-x-8 lg:gap-x-12 gap-y-14 sm:gap-y-20">
+        <!-- Populated dynamically via JS -->
+      </div>
+    </section>
+
+    <!-- VIEW 4: ARTIST STATEMENT (BILINGUAL EDITORIAL LAYOUT) -->
+    <section id="view-statement" class="hidden max-w-5xl mx-auto pt-2 sm:pt-6">
+      <div class="grid grid-cols-1 lg:grid-cols-12 gap-y-14 lg:gap-x-14 border-t border-hairline pt-8 sm:pt-12">
+        <!-- Korean Statement -->
+        <article class="lg:col-span-6 space-y-8">
+          <header class="space-y-1.5 border-b border-hairline pb-5">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-muted">작가 노트 (Artist Statement)</p>
+            <h1 class="text-[18px] sm:text-[20px] font-medium tracking-tight text-ink">
+              타임 드로잉: 새겨진 시간의 지속
+            </h1>
+            <p class="text-[13px] text-muted">주름 (Joormm)</p>
+          </header>
+
+          <div class="space-y-6 text-[13.5px] sm:text-[14px] leading-[1.85] text-ink font-normal break-keep">
+            <section class="space-y-2">
+              <h2 class="text-[13px] font-medium text-ink">1. 주름(Joormm)에 대하여</h2>
+              <p class="text-ink/90">
+                한글 '주름'의 사전적 의미는 옷, 종이, 피부 등이 접혀 생기는 결을 뜻하지만, 내가 작업 속에서 마주하는 '주름'은 시간과 기억, 그리고 삶의 경험이 압축되고 겹쳐지며 새겨지는 '접힘(The Fold)'을 의미한다. 나는 연필이라는 가장 소박하고 본질적인 재료를 통해, 끊임없이 흘러가는 시간의 흐름과 축적의 에너지를 종이 위에 담아내고 있다.
+              </p>
+            </section>
+
+            <section class="space-y-2">
+              <h2 class="text-[13px] font-medium text-ink">2. 내가 그리는 것: 타임 드로잉 (Time Drawing)</h2>
+              <p class="text-ink/90">
+                나의 작업은 본질적으로 눈에 보이지 않는 시간의 흐름 그 자체를 시각화하는 '타임 드로잉(Time Drawing)'이다. 정지된 사물이나 형태를 묘사하는 대신, 나는 칼날처럼 얇고 섬세한 선들의 겹침을 통해 시간의 지속과 축적을 종이 위에 기록한다. 이 섬세한 자국들이 모이고 겹쳐지는 지점에서는 진동하는 역동적인 에너지의 마디가 생성된다. 나는 눈에 보이지 않고 속절없이 사라져 버리는 시간을 흑연 입자의 밀도와 선의 축적을 통해, 눈으로 보고 손으로 느낄 수 있는 물리적 형태로 변환시키는 작업을 지속하고 있다.
+              </p>
+            </section>
+
+            <section class="space-y-2">
+              <h2 class="text-[13px] font-medium text-ink">3. 태도에 대하여: 수행과 몰입</h2>
+              <p class="text-ink/90">
+                나에게 '타임 드로잉'은 능동적인 명상이자, 정성을 다해 레이어를 쌓아 올리는 수행의 행위이다. 매일 하얀 종이 앞에 앉아 흑연의 선을 정밀하게 덧얹는 과정은 단순한 기술적 집착이 아니라, 마음을 다스리는 담담하고 단단한 수행적 태도이다. 즉각성과 피상적인 이미지들이 범람하는 시대에, 이 느린 축적의 과정을 통해 나는 흑연의 자국을 '진짜 시간의 무게'로 승화시킨다. 이는 흘러가 버릴 삶의 지속을 종이 위에 단단히 묶어두는 깊은 몰입이자, 손끝으로 깊게 새겨 넣은 시간이 진동하는 온전한 기록이다.
+              </p>
+            </section>
+          </div>
+        </article>
+
+        <!-- English Statement -->
+        <article class="lg:col-span-6 space-y-8 border-t lg:border-t-0 border-hairline pt-10 lg:pt-0">
+          <header class="space-y-1.5 border-b border-hairline pb-5">
+            <p class="text-[11px] uppercase tracking-[0.14em] text-muted">Artist Statement</p>
+            <h2 class="text-[18px] sm:text-[20px] font-medium tracking-tight text-ink">
+              Time Drawing: The Inscribed Duration
+            </h2>
+            <p class="text-[13px] text-muted">Joormm</p>
+          </header>
+
+          <div class="space-y-6 text-[13.5px] sm:text-[14px] leading-[1.85] text-ink font-normal">
+            <section class="space-y-2">
+              <h3 class="text-[13px] font-medium text-ink">1. About Joormm</h3>
+              <p class="text-ink/90">
+                I am Joormm (주름), an artist who traces lines and embeds marks onto paper. While the dictionary definition of the Korean word <em>Joormm</em> refers to the folds or creases formed on clothing, paper, or skin, the 'fold' I encounter through my practice represents a process where time, memory, and lived experience are compressed, layered, and inscribed onto a surface. Utilizing graphite—a humble and elemental medium—I continuously capture the invisible flow of time and the energy of its accumulation onto the paper.
+              </p>
+            </section>
+
+            <section class="space-y-2">
+              <h3 class="text-[13px] font-medium text-ink">2. What I Draw: Time Drawing</h3>
+              <p class="text-ink/90">
+                At its core, my practice is Time Drawing—an active process of making the invisible flux of time visible. Rather than capturing static objects or conventional forms, I record the duration and accumulation of time through the precise overlapping of razor-thin lines. Where these delicate traces gather and condense, a dynamic node of vibrating energy emerges. Through the physical density of graphite particles and the performative accumulation of lines, I convert fleeting, imperceptible time into a tangible physical form that can be seen by the eye and felt by the hand.
+              </p>
+            </section>
+
+            <section class="space-y-2">
+              <h3 class="text-[13px] font-medium text-ink">3. On Attitude: A Discipline of Devotion</h3>
+              <p class="text-ink/90">
+                For me, Time Drawing is an act of active meditation and a performative discipline of layering labor. Sitting before a white page every day and meticulously overlaying graphite lines is not a cold technical exercise, but a quiet, firm attitude of devotion to govern the mind. In an era dominated by digital immediacy and ephemeral imagery, I elevate the marks of graphite into the 'true weight of time' through this patient process of accumulation. It is a deep immersion that anchors the fleeting duration of life onto paper—a complete record of time vibrating, deeply engraved by hand.
+              </p>
+            </section>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- VIEW 5: ABOUT (ARTIST BIOGRAPHY, NEW YORK & SEOUL PRACTICE) -->
+    <section id="view-about" class="hidden max-w-5xl mx-auto pt-2 sm:pt-6">
+      <div class="grid grid-cols-1 md:grid-cols-12 gap-y-12 md:gap-x-12 border-t border-hairline pt-8 sm:pt-12">
+        <!-- Left Column: Artistic Journey & Continuous Practice -->
+        <div class="md:col-span-6 lg:col-span-5 space-y-6 break-keep">
+          <div class="space-y-1">
+            <h1 class="text-[16px] sm:text-[17px] font-medium tracking-tight text-ink">Joormm / 주름</h1>
+            <p class="text-[12px] text-muted">Visual Artist · New York &amp; Seoul</p>
+          </div>
+
+          <!-- Korean Biography -->
+          <div class="space-y-4 text-[13.5px] sm:text-[14px] leading-[1.8] text-ink font-normal">
+            <p>
+              뉴욕과 서울을 오가며 보이지 않는 시간의 흐름과 기억의 축적을 종이 위에 새기는 시각 예술가입니다. 2009년 뉴욕에서 〈Layers〉 연작을 시작으로 추상 드로잉의 조형 언어를 구축했으며, 첼시(Chelsea)의 독립 현대미술 갤러리 <strong>EMOA SPACE Chelsea</strong>와 아트 콜렉티브 <strong>Movement-E</strong>를 설립·운영하며 30여 회의 전시를 기획하고 글로벌 작가들과 호흡했습니다.
+            </p>
+            <p>
+              서울로 돌아온 이후에도 일상의 사회적 역할과 병행하여 매일 하얀 종이 앞에 앉아 연필의 선을 겹쳐 쌓는 ‘타임 드로잉(Time Drawing)’을 단 한 번의 멈춤 없이 지속해 오고 있습니다. 뉴욕에서 다져진 철학적 사유와 공간에 대한 감각은 오늘날 〈Joormm〉, 〈Folds〉, 〈Multiplicities〉 연작으로 이어져, 삶과 시간이 농축된 단단한 기록으로 확장되고 있습니다.
+            </p>
+          </div>
+
+          <!-- English Biography -->
+          <div class="space-y-4 pt-4 border-t border-hairline text-[13px] sm:text-[13.5px] leading-[1.75] text-muted font-normal">
+            <p>
+              Joormm is a visual artist whose practice spans New York and Seoul, inscribing the invisible passage of time and accumulated memory onto paper. Beginning with the <em>Layers</em> drawing series in New York in 2009, the artist founded and directed the Chelsea-based contemporary gallery <strong>EMOA SPACE Chelsea</strong> and the art collective <strong>Movement-E</strong>, curating over 30 exhibitions grounded in philosophical and art-historical inquiry.
+            </p>
+            <p>
+              Since returning to Seoul, the artist has maintained an unbroken daily discipline of <em>Time Drawing</em> alongside professional practice—patiently layering razor-thin graphite lines into dense, vibrating fields of duration across the <em>Joormm</em>, <em>Folds</em>, and <em>Multiplicities</em> series.
+            </p>
+          </div>
+        </div>
+
+        <!-- Right Column: Practice Timeline, Curatorial & Contact -->
+        <div class="md:col-span-6 lg:col-span-6 lg:col-start-7 space-y-10 text-[13px] sm:text-[14px]">
+          <!-- Contact -->
+          <div class="space-y-2.5">
+            <h2 class="text-[12px] uppercase tracking-wider text-muted">Contact</h2>
+            <div class="space-y-1">
+              <div class="flex items-center gap-3">
+                <a href="mailto:hello@joormm.kr" class="text-ink hover:opacity-60 transition-opacity">hello@joormm.kr</a>
+                <button
+                  onclick="copyEmail('hello@joormm.kr')"
+                  id="copy-btn"
+                  class="text-[11px] text-muted hover:text-ink border border-hairline rounded-md px-2 py-0.5 transition-colors cursor-pointer">
+                  Copy
+                </button>
+              </div>
+              <p class="text-muted">@joormm.kr</p>
+              <p class="text-muted">Seoul, Republic of Korea</p>
+            </div>
+          </div>
+
+          <!-- Artistic & Curatorial Trajectory -->
+          <div class="space-y-3 border-t border-hairline pt-6">
+            <h2 class="text-[12px] uppercase tracking-wider text-muted">Practice &amp; Trajectory</h2>
+            <ul class="space-y-3.5 text-ink">
+              <li class="grid grid-cols-12 gap-2">
+                <span class="col-span-4 sm:col-span-3 text-muted tabular-nums">2015 – Present</span>
+                <div class="col-span-8 sm:col-span-9 space-y-0.5">
+                  <p class="font-medium">Continuous Studio Practice — Seoul</p>
+                  <p class="text-[12.5px] text-muted">Ongoing daily graphite drawing practice developing the <em>Joormm</em>, <em>Folds</em>, and <em>Multiplicities</em> series alongside brand &amp; design practice</p>
+                </div>
+              </li>
+              <li class="grid grid-cols-12 gap-2">
+                <span class="col-span-4 sm:col-span-3 text-muted tabular-nums">2012 – 2014</span>
+                <div class="col-span-8 sm:col-span-9 space-y-0.5">
+                  <p class="font-medium">Founder &amp; Gallery Director, EMOA SPACE Chelsea — New York</p>
+                  <p class="text-[12.5px] text-muted">Curated 30+ exhibitions exploring philosophical concepts (Consilience, Multiplicity, Élan Vital); artist management &amp; institutional collaborations including ASLNY</p>
+                </div>
+              </li>
+              <li class="grid grid-cols-12 gap-2">
+                <span class="col-span-4 sm:col-span-3 text-muted tabular-nums">2010 – 2011</span>
+                <div class="col-span-8 sm:col-span-9 space-y-0.5">
+                  <p class="font-medium">Founder &amp; Principal Organizer, Movement-E — New York</p>
+                  <p class="text-[12.5px] text-muted">Founded an experimental art collective and curated interdisciplinary group exhibitions</p>
+                </div>
+              </li>
+              <li class="grid grid-cols-12 gap-2">
+                <span class="col-span-4 sm:col-span-3 text-muted tabular-nums">2009 – 2014</span>
+                <div class="col-span-8 sm:col-span-9 space-y-0.5">
+                  <p class="font-medium">Independent Artist &amp; Curator — New York</p>
+                  <p class="text-[12.5px] text-muted">Initiated the <em>Layers</em> abstract drawing series and participated in group exhibitions across New York</p>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Selected Curatorial & Institutional Projects -->
+          <div class="space-y-3 border-t border-hairline pt-6">
+            <h2 class="text-[12px] uppercase tracking-wider text-muted">Selected Curatorial &amp; Collaborative Highlights</h2>
+            <ul class="space-y-2 text-[13px] text-muted leading-relaxed">
+              <li>• Joint Exhibitions &amp; Programs with The Art Students League of New York (ASLNY)</li>
+              <li>• Conceptual Exhibition Series: <em>Layer Series I — Cubism &amp; Minimalism</em>, <em>Consilience (통섭)</em>, <em>Élan Vital</em>, <em>The Mimesis of Nature</em></li>
+              <li>• Visual Identity, Editorial &amp; Brand Direction for International Artists and Galleries</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Minimal Editorial Footer -->
+  <footer class="w-full px-5 sm:px-8 md:px-12 py-8 border-t border-hairline text-[12px] text-muted flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3">
+    <p>© 2026 Joormm. All rights reserved.</p>
+    <div class="flex items-center gap-5">
+      <a href="mailto:hello@joormm.kr" class="hover:text-ink transition-colors">Email</a>
+      <a href="#about" onclick="navigateTo('about'); return false;" class="hover:text-ink transition-colors">Instagram</a>
+    </div>
+  </footer>
+
+  <!-- Fullscreen Black Lightbox Modal for Original Image -->
+  <div
+    id="artwork-modal"
+    role="dialog"
+    aria-modal="true"
+    aria-labelledby="modal-title"
+    onclick="closeArtworkModal(event)"
+    class="fixed inset-0 z-50 hidden bg-black text-paper flex flex-col justify-between p-5 sm:p-8 md:p-10 select-none">
+    <!-- Top Bar: Close Button Only -->
+    <div class="flex items-center justify-end z-10">
+      <button
+        onclick="closeArtworkModal()"
+        aria-label="Close modal"
+        class="text-[12px] sm:text-[13px] tracking-tight text-paper/75 hover:text-paper transition-colors py-1 px-2 cursor-pointer">
+        Close ✕
+      </button>
+    </div>
+
+    <!-- Center Original Size Image -->
+    <div class="flex-1 flex items-center justify-center overflow-hidden my-3 sm:my-4">
+      <img
+        id="modal-image"
+        src=""
+        alt=""
+        onclick="event.stopPropagation()"
+        class="max-w-full max-h-[78vh] w-auto h-auto object-contain cursor-default"
+      />
+    </div>
+
+    <!-- Bottom Caption: Title & Year, Material, Size (Centered) -->
+    <div class="text-center z-10 space-y-1">
+      <h2 id="modal-title" class="text-[13px] sm:text-[14px] font-normal tracking-tight text-paper/95"></h2>
+      <p id="modal-caption" class="text-[12px] sm:text-[13px] text-paper/65 tracking-tight"></p>
+    </div>
+  </div>
+
+  <!-- Non-blocking Toast Notification (Replaces alert) -->
+  <div
+    id="toast"
+    role="status"
+    aria-live="polite"
+    class="fixed bottom-6 right-6 z-50 bg-ink text-paper text-[12px] px-4 py-2.5 rounded-lg opacity-0 pointer-events-none transition-opacity duration-200">
+    Email copied to clipboard
+  </div>
+
+  <script>
+    /**
+     * Portfolio Works Data Structure
+     * imageUrl: Works 목록 썸네일 및 상세 페이지 상단 풀블리드 배경 이미지
+     * detailImages: 상세 페이지 우측에 배치되는 디테일 이미지 3장
+     */
+    const WORKS_DATA = [
+      {
+        id: 'joormm-01',
+        titleEn: 'Joormm 01',
+        category: 'Joormm',
+        mediumEn: 'Graphite on paper',
+        dimensions: '116.8 × 91.0 cm',
+        year: '2026',
+        aspect: 'aspect-[4/3]',
+        imageUrl: './assets/joormm_01.jpg',
+        modalImageUrl: './assets/joormm_01_origin.jpg',
+        detailImages: [
+          './assets/joormm_01_detail_01.png',
+          './assets/joormm_01_detail_02.png',
+          './assets/joormm_01_detail_03.png'
+        ],
+        descriptionEn: [
+          'A drawing series that inscribes the invisible passage of time onto paper through the patient accumulation of razor-thin graphite lines.',
+          'Rather than depicting static forms, each stroke records duration and physical breath. Where delicate traces gather and overlap, a vibrating node of energy emerges—converting fleeting time into a tangible surface that can be seen by the eye and felt by the hand.'
+        ],
+        descriptionKo: [
+          '칼날처럼 얇고 섬세한 흑연 선들의 겹침을 통해 눈에 보이지 않는 시간의 지속과 축적을 종이 위에 기록한 타임 드로잉 작업입니다.',
+          '정지된 사물을 묘사하는 대신, 매일 반복되는 호흡과 물리적 밀도가 응축된 자국들이 모여 진동하는 에너지의 마디를 형성합니다.'
+        ],
+        palette: ['#ECEAE4', '#222220', '#C8C3B8'],
+        artType: 'minimal-blocks'
+      },
+      {
+        id: 'joormm-02',
+        titleEn: 'Joormm 02',
+        category: 'Joormm',
+        mediumEn: 'Graphite on paper',
+        dimensions: '130.3 × 97.0 cm',
+        year: '2026',
+        aspect: 'aspect-[4/3]',
+        imageUrl: './assets/joormm_02.jpg',
+        modalImageUrl: './assets/joormm_02_origin.jpg',
+        detailImages: [
+          './assets/joormm_02_detail_01.png',
+          './assets/joormm_02_detail_02.png',
+          './assets/joormm_02_detail_03.png'
+        ],
+        descriptionEn: [
+          'Continuing the Joormm series, capturing subtle shifts of light, pressure, and shadow settled within layered graphite folds.',
+          'Sitting before the white sheet day after day, the slow accumulation of lines elevates humble graphite marks into the physical weight of lived time.'
+        ],
+        descriptionKo: [
+          'Joormm 시리즈의 연장선으로, 겹겹이 쌓인 흑연의 결 사이에 머무는 빛과 압력, 그림자의 미세한 변화를 포착했습니다.',
+          '느린 축적의 과정을 통해 연필의 자국을 삶과 시간이 응축된 물리적 무게로 승화시킨 기록입니다.'
+        ],
+        palette: ['#EAE8E3', '#1E1E1E', '#9C9A94'],
+        artType: 'horizon-band'
+      },
+      {
+        id: 'joormm-03',
+        titleEn: 'Joormm 03',
+        category: 'Joormm',
+        mediumEn: 'Graphite on paper',
+        dimensions: '130.3 × 97.0 cm',
+        year: '2026',
+        aspect: 'aspect-[4/3]',
+        imageUrl: './assets/joormm_03.png',
+        modalImageUrl: './assets/joormm_03.png',
+        detailImages: [
+          './assets/joormm_03_detail_01.png',
+          './assets/joormm_03_detail_02.png',
+          './assets/joormm_03_detail_03.png'
+        ],
+        descriptionEn: [
+          'Continuing the Joormm series, capturing subtle shifts of light, pressure, and shadow settled within layered graphite folds.',
+          'Sitting before the white sheet day after day, the slow accumulation of lines elevates humble graphite marks into the physical weight of lived time.'
+        ],
+        descriptionKo: [
+          'Joormm 시리즈의 연장선으로, 겹겹이 쌓인 흑연의 결 사이에 머무는 빛과 압력, 그림자의 미세한 변화를 포착했습니다.',
+          '느린 축적의 과정을 통해 연필의 자국을 삶과 시간이 응축된 물리적 무게로 승화시킨 기록입니다.'
+        ],
+        palette: ['#EAE8E3', '#1E1E1E', '#9C9A94'],
+        artType: 'horizon-band'
+      },
+      {
+        id: 'folds-study-01',
+        titleEn: 'Folds Study No. 01',
+        category: 'Folds',
+        mediumEn: 'Archival pigment print and folded cotton paper',
+        dimensions: '60.0 × 45.0 cm',
+        year: '2025',
+        aspect: 'aspect-[4/3]',
+        imageUrl: '',
+        modalImageUrl: '',
+        detailImages: ['', '', ''],
+        descriptionEn: [
+          'Structural studies examining geometric creases, rhythm, and planar transformation across folded cotton sheets.',
+          'Each fold acts as an archive of tension and memory, creating quiet relief compositions that respond to shifting ambient light.'
+        ],
+        descriptionKo: [
+          '접힌 코튼 페이퍼가 만들어내는 기하학적 주름과 리듬, 평면의 입체적 전환을 고찰한 구조 연구 작업입니다.'
+        ],
+        palette: ['#F2F0EB', '#262626', '#C2BEB4'],
+        artType: 'folded-sheet'
+      },
+      {
+        id: 'folds-archive-02',
+        titleEn: 'Folds Archive II',
+        category: 'Folds',
+        mediumEn: 'Embossed paper and graphite on linen',
+        dimensions: '91.0 × 72.7 cm',
+        year: '2025',
+        aspect: 'aspect-[4/3]',
+        imageUrl: '',
+        modalImageUrl: '',
+        detailImages: ['', '', ''],
+        descriptionEn: [
+          'Quiet relief compositions formed by repeated folding and pressing of uncoated archival fibers combined with subtle graphite shading.'
+        ],
+        descriptionKo: [
+          '비도공 아카이브 섬유를 반복적으로 접고 눌러 완성한 절제된 부조 형태의 작업입니다.'
+        ],
+        palette: ['#F4F3F0', '#161616', '#D5D2C8'],
+        artType: 'monolith'
+      },
+      {
+        id: 'multiplicities-01',
+        titleEn: 'Multiplicities I',
+        category: 'Multiplicities',
+        mediumEn: 'Layered pigment and thread on linen',
+        dimensions: '116.8 × 91.0 cm',
+        year: '2024',
+        aspect: 'aspect-[4/3]',
+        imageUrl: '',
+        modalImageUrl: '',
+        detailImages: ['', '', ''],
+        descriptionEn: [
+          'Investigating repetition, accumulation, and subtle divergence across intersecting linear structures.'
+        ],
+        descriptionKo: [
+          '교차하는 선형 구조 속에서 반복과 축적, 그리고 미세한 변주가 만들어내는 다층적 감각을 탐구합니다.'
+        ],
+        palette: ['#E6E3DC', '#383633', '#B4AFA4'],
+        artType: 'woven-lines'
+      },
+      {
+        id: 'multiplicities-02',
+        titleEn: 'Multiplicities II',
+        category: 'Multiplicities',
+        mediumEn: 'Mixed media installation and archival plates',
+        dimensions: 'Variable dimensions',
+        year: '2024',
+        aspect: 'aspect-[4/3]',
+        imageUrl: '',
+        modalImageUrl: '',
+        detailImages: ['', '', ''],
+        descriptionEn: [
+          'A modular series exploring how individual units multiply into a cohesive spatial and visual field.'
+        ],
+        descriptionKo: [
+          '개별적인 단위들이 증식하며 하나의 통합된 공간적·시각적 장을 형성하는 과정을 다룬 모듈형 시리즈입니다.'
+        ],
+        palette: ['#F3F2EE', '#1A1A1A', '#8E9489'],
+        artType: 'editorial-grid'
+      }
+    ];
+
+    /**
+     * Installation Data Structure (Works in real spaces & interiors)
+     */
+    const INSTALLATION_DATA = [
+      {
+        id: 'install-01',
+        titleEn: 'Residence in Hannam — Joormm 01',
+        mediumEn: 'Private Collection, Seoul',
+        dimensions: '116.8 × 91.0 cm',
+        year: '2026',
+        aspect: 'aspect-[4/3]',
+        imageUrl: '',
+        modalImageUrl: '',
+        palette: ['#EAE7E1', '#2B2A28', '#C6C1B7'],
+        artType: 'editorial-grid'
+      },
+      {
+        id: 'install-02',
+        titleEn: 'Living Space Study — Folds Archive II',
+        mediumEn: 'Architectural Interior, Paju',
+        dimensions: '91.0 × 72.7 cm',
+        year: '2025',
+        aspect: 'aspect-[4/3]',
+        imageUrl: '',
+        modalImageUrl: '',
+        palette: ['#EFECE6', '#222120', '#B8B3A8'],
+        artType: 'monolith'
+      }
+    ];
+
+    /**
+     * Proposition Data Structure (Experimental brand/object collaboration studies)
+     */
+    const PROPOSITION_DATA = [
+      {
+        id: 'prop-01',
+        titleEn: 'Surface Study for Fragrance Vessel',
+        mediumEn: 'Concept Study (Uncommissioned), Graphite & Cast Paper',
+        dimensions: '14.0 × 8.5 cm',
+        year: '2026',
+        aspect: 'aspect-[4/3]',
+        imageUrl: '',
+        modalImageUrl: '',
+        palette: ['#E8E5DF', '#1F1F1D', '#A7A39A'],
+        artType: 'minimal-blocks'
+      },
+      {
+        id: 'prop-02',
+        titleEn: 'Tactile Packaging & Archival Sleeve',
+        mediumEn: 'Visual Proposition (Uncommissioned), Embossed Cotton Paper',
+        dimensions: '24.0 × 18.0 cm',
+        year: '2025',
+        aspect: 'aspect-[4/3]',
+        imageUrl: '',
+        modalImageUrl: '',
+        palette: ['#F1EFEA', '#262523', '#C1BCB2'],
+        artType: 'woven-lines'
+      }
+    ];
+
+    // Application State
+    let activeCategory = 'Joormm';
+    let currentView = 'works';
+
+    /**
+     * Renders actual artwork image when imageUrl is provided,
+     * falling back cleanly to editorial SVG previews if image is unavailable.
+     */
+    function renderArtworkVisual(work, isLarge = false) {
+      const [bg, fg, accent] = work.palette;
+      const aspectClass = isLarge ? 'aspect-[16/10]' : work.aspect;
+
+      if (work.imageUrl) {
+        return `
+          <div class="w-full ${aspectClass} bg-surface overflow-hidden rounded-[2px]">
+            <img
+              src="${work.imageUrl}"
+              alt="${work.titleEn}"
+              loading="lazy"
+              onerror="this.onerror=null; this.src='https://placehold.co/1200x900/ECEAE4/222220?text=${encodeURIComponent(work.titleEn)}';"
+              class="w-full h-full object-cover work-card-img"
+            />
+          </div>
+        `;
+      }
+
+      let innerSvg = '';
+
+      switch (work.artType) {
+        case 'minimal-blocks':
+          innerSvg = `
+            <rect x="140" y="90" width="240" height="420" fill="${fg}" />
+            <rect x="410" y="90" width="250" height="270" fill="${accent}" opacity="0.55" />
+            <line x1="140" y1="535" x2="660" y2="535" stroke="${fg}" stroke-width="1.5" opacity="0.35" />
+          `;
+          break;
+        case 'editorial-grid':
+          innerSvg = `
+            <rect x="180" y="85" width="440" height="430" fill="#FFFFFF" stroke="${fg}" stroke-width="1" opacity="0.9" />
+            <line x1="180" y1="155" x2="620" y2="155" stroke="${fg}" stroke-width="1" />
+            <line x1="330" y1="85" x2="330" y2="515" stroke="${fg}" stroke-width="0.75" opacity="0.3" />
+            <rect x="355" y="185" width="235" height="295" fill="${accent}" opacity="0.45" />
+            <circle cx="255" cy="240" r="36" fill="${fg}" />
+          `;
+          break;
+        case 'woven-lines':
+          const lines = Array.from({ length: 14 }, (_, i) => {
+            const pos = 160 + i * 36;
+            return `<line x1="${pos}" y1="100" x2="${pos}" y2="500" stroke="${fg}" stroke-width="${i % 3 === 0 ? 2 : 0.75}" opacity="0.75" />`;
+          }).join('');
+          const hLines = Array.from({ length: 9 }, (_, i) => {
+            const pos = 130 + i * 42;
+            return `<line x1="140" y1="${pos}" x2="660" y2="${pos}" stroke="${accent}" stroke-width="1" opacity="0.8" />`;
+          }).join('');
+          innerSvg = lines + hLines;
+          break;
+        case 'monolith':
+          innerSvg = `
+            <rect x="240" y="100" width="320" height="400" fill="#FFFFFF" />
+            <rect x="275" y="140" width="250" height="320" fill="none" stroke="${fg}" stroke-width="1" opacity="0.25" />
+            <rect x="320" y="275" width="160" height="2" fill="${fg}" />
+          `;
+          break;
+        case 'horizon-band':
+          innerSvg = `
+            <rect x="110" y="250" width="580" height="95" fill="${fg}" opacity="0.88" />
+            <line x1="110" y1="365" x2="690" y2="365" stroke="${fg}" stroke-width="1" opacity="0.4" />
+          `;
+          break;
+        default:
+          innerSvg = `
+            <polygon points="220,100 580,100 540,500 180,500" fill="#FFFFFF" stroke="${fg}" stroke-width="0.8" opacity="0.85" />
+            <line x1="380" y1="100" x2="360" y2="500" stroke="${fg}" stroke-width="0.8" opacity="0.35" />
+          `;
+      }
+
+      return `
+        <div class="w-full ${aspectClass} bg-surface overflow-hidden rounded-[2px]">
+          <svg viewBox="0 0 800 600" class="w-full h-full object-cover work-card-img" role="img" aria-label="${work.titleEn}">
+            <rect width="800" height="600" fill="${bg}" />
+            ${innerSvg}
+          </svg>
+        </div>
+      `;
+    }
+
+    /**
+     * Renders category filters above the works grid (Joormm, Folds, Multiplicities)
+     */
+    function renderFilters() {
+      const categories = ['Joormm', 'Folds', 'Multiplicities'];
+      const filterBar = document.getElementById('filter-bar');
+
+      filterBar.innerHTML = categories.map(cat => {
+        const isActive = activeCategory === cat;
+        return `
+          <button
+            onclick="setCategory('${cat}')"
+            class="cursor-pointer transition-colors py-0.5 ${isActive ? 'text-ink font-medium underline underline-offset-4 decoration-1' : 'text-muted hover:text-ink'}">
+            ${cat}
+          </button>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Renders the 2-column works grid
+     */
+    function renderWorksGrid() {
+      const filtered = WORKS_DATA.filter(w => w.category === activeCategory);
+
+      const countEl = document.getElementById('work-count');
+      const padded = String(filtered.length).padStart(2, '0');
+      countEl.textContent = `${padded} Selected Works`;
+
+      const grid = document.getElementById('works-grid');
+      grid.innerHTML = filtered.map(work => {
+        const subtitle = `${work.year}, ${work.mediumEn}, ${work.dimensions}`;
+
+        return `
+          <article
+            onclick="openWorkDetail('${work.id}')"
+            class="work-card group cursor-pointer flex flex-col">
+            ${renderArtworkVisual(work, false)}
+            <div class="pt-3.5 sm:pt-4 flex items-baseline justify-between gap-4">
+              <div class="space-y-0.5">
+                <h2 class="text-[14px] sm:text-[15px] font-normal tracking-tight text-ink group-hover:opacity-65 transition-opacity">
+                  ${work.titleEn}
+                </h2>
+                <p class="text-[12px] sm:text-[13px] text-muted font-normal">
+                  ${subtitle}
+                </p>
+              </div>
+              <span class="text-[12px] text-muted opacity-0 group-hover:opacity-100 transition-opacity">
+                ↗
+              </span>
+            </div>
+          </article>
+        `;
+      }).join('');
+    }
+
+    /**
+     * Opens the editorial detail page for a work in the Works section:
+     * Top full-bleed background image + 2-column description (left) & 3 detail images (right)
+     */
+    function openWorkDetail(workId) {
+      const work = WORKS_DATA.find(w => w.id === workId);
+      if (!work) return;
+
+      const fallbackUri = createSvgFallbackDataUri(work);
+
+      // 1. Top Full-Bleed Background Image
+      const heroImg = document.getElementById('detail-hero-image');
+      heroImg.onerror = function () {
+        this.onerror = null;
+        this.src = fallbackUri;
+      };
+      heroImg.src = work.imageUrl || fallbackUri;
+      heroImg.alt = work.titleEn;
+
+      // 2. Left Column: Title, Specs & Bilingual Description
+      document.getElementById('detail-title').textContent = work.titleEn;
+      document.getElementById('detail-meta').textContent = `${work.year}, ${work.mediumEn}, ${work.dimensions}`;
+
+      const descEnHtml = (work.descriptionEn || [])
+        .map(p => `<p>${p}</p>`)
+        .join('');
+      const descKoHtml = (work.descriptionKo || []).length
+        ? `<div class="pt-5 border-t border-hairline space-y-4 text-muted text-[13px] sm:text-[13.5px] leading-[1.85]">
+            ${work.descriptionKo.map(p => `<p>${p}</p>`).join('')}
+           </div>`
+        : '';
+
+      document.getElementById('detail-description').innerHTML = descEnHtml + descKoHtml;
+
+      // 3. Right Column: 3 Detail Images
+      const details = work.detailImages && work.detailImages.length
+        ? work.detailImages
+        : ['', '', ''];
+
+      const stackEl = document.getElementById('detail-images-stack');
+      stackEl.innerHTML = details.map((src, idx) => {
+        const detailNum = String(idx + 1).padStart(2, '0');
+        const detailFallback = `https://placehold.co/1200x850/F7F7F6/767676?text=${encodeURIComponent(work.titleEn + ' — Detail ' + detailNum)}`;
+        const resolvedSrc = src || detailFallback;
+
+        return `
+          <figure class="w-full bg-surface overflow-hidden rounded-[2px]">
+            <img
+              src="${resolvedSrc}"
+              alt="${work.titleEn} detail ${detailNum}"
+              loading="lazy"
+              onerror="this.onerror=null; this.src='${detailFallback}';"
+              class="w-full h-auto object-cover"
+            />
+          </figure>
+        `;
+      }).join('');
+
+      switchView('work-detail');
+      window.scrollTo({ top: 0, behavior: 'instant' });
+    }
+
+    /**
+     * Returns from Work Detail view back to the Works grid section
+     */
+    function backToWorksSection() {
+      switchView('works');
+      setTimeout(() => {
+        scrollToWorksArchive();
+      }, 40);
+    }
+
+    /**
+     * Renders Installation and Proposition grids using the same editorial rhythm
+     */
+    function renderSecondaryGrids() {
+      const sections = [
+        { data: INSTALLATION_DATA, gridId: 'installation-grid', countId: 'installation-count', unit: 'Views' },
+        { data: PROPOSITION_DATA, gridId: 'proposition-grid', countId: 'proposition-count', unit: 'Studies' }
+      ];
+
+      sections.forEach(({ data, gridId, countId, unit }) => {
+        const countEl = document.getElementById(countId);
+        if (countEl) {
+          countEl.textContent = `${String(data.length).padStart(2, '0')} ${unit}`;
+        }
+
+        const grid = document.getElementById(gridId);
+        if (!grid) return;
+
+        grid.innerHTML = data.map(item => {
+          const subtitle = `${item.year}, ${item.mediumEn}, ${item.dimensions}`;
+          return `
+            <article
+              onclick="openArtworkModal('${item.id}')"
+              class="work-card group cursor-pointer flex flex-col">
+              ${renderArtworkVisual(item, false)}
+              <div class="pt-3.5 sm:pt-4 flex items-baseline justify-between gap-4">
+                <div class="space-y-0.5">
+                  <h2 class="text-[14px] sm:text-[15px] font-normal tracking-tight text-ink group-hover:opacity-65 transition-opacity">
+                    ${item.titleEn}
+                  </h2>
+                  <p class="text-[12px] sm:text-[13px] text-muted font-normal">
+                    ${subtitle}
+                  </p>
+                </div>
+                <span class="text-[12px] text-muted opacity-0 group-hover:opacity-100 transition-opacity">
+                  ↗
+                </span>
+              </div>
+            </article>
+          `;
+        }).join('');
+      });
+    }
+
+    /**
+     * Generates a clean SVG data URI fallback when no external imageUrl is set
+     */
+    function createSvgFallbackDataUri(work) {
+      const [bg, fg, accent] = work.palette;
+      const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" width="1200" height="900"><rect width="1200" height="900" fill="${bg}"/><rect x="260" y="150" width="320" height="600" fill="${fg}"/><rect x="620" y="150" width="320" height="380" fill="${accent}" opacity="0.6"/></svg>`;
+      return `data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}`;
+    }
+
+    /**
+     * Opens a fullscreen black modal displaying the original image
+     */
+    function openArtworkModal(workId) {
+      const allItems = [...WORKS_DATA, ...INSTALLATION_DATA, ...PROPOSITION_DATA];
+      const work = allItems.find(w => w.id === workId);
+      if (!work) return;
+
+      const modal = document.getElementById('artwork-modal');
+      const modalImg = document.getElementById('modal-image');
+      const modalTitle = document.getElementById('modal-title');
+      const modalCaption = document.getElementById('modal-caption');
+
+      modalTitle.textContent = work.titleEn;
+      modalCaption.textContent = `${work.year}, ${work.mediumEn}, ${work.dimensions}`;
+
+      const fallbackUri = createSvgFallbackDataUri(work);
+      modalImg.onerror = function () {
+        this.onerror = null;
+        this.src = fallbackUri;
+      };
+      modalImg.src = work.modalImageUrl || work.imageUrl || fallbackUri;
+      modalImg.alt = work.titleEn;
+
+      modal.classList.remove('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+
+    /**
+     * Closes the fullscreen black modal
+     */
+    function closeArtworkModal(event) {
+      if (event && event.target && event.target.id === 'modal-image') return;
+      const modal = document.getElementById('artwork-modal');
+      modal.classList.add('hidden');
+      document.body.style.overflow = '';
+    }
+
+    // Close modal on Escape key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') {
+        const modal = document.getElementById('artwork-modal');
+        if (modal && !modal.classList.contains('hidden')) {
+          closeArtworkModal();
+        }
+      }
+    });
+
+    function setCategory(cat) {
+      activeCategory = cat;
+      renderFilters();
+      renderWorksGrid();
+    }
+
+    function switchView(viewName) {
+      currentView = viewName;
+      const isWorks = viewName === 'works';
+      const isWorkDetail = viewName === 'work-detail';
+      const isSecondary = !isWorks && !isWorkDetail;
+
+      document.getElementById('view-works').classList.toggle('hidden', !isWorks);
+      document.getElementById('view-work-detail').classList.toggle('hidden', !isWorkDetail);
+      document.getElementById('secondary-main').classList.toggle('hidden', !isSecondary);
+      document.getElementById('view-installation').classList.toggle('hidden', viewName !== 'installation');
+      document.getElementById('view-proposition').classList.toggle('hidden', viewName !== 'proposition');
+      document.getElementById('view-statement').classList.toggle('hidden', viewName !== 'statement');
+      document.getElementById('view-about').classList.toggle('hidden', viewName !== 'about');
+
+      // Update active nav styling (keep Works highlighted on both works & work-detail)
+      const activeNav = isWorkDetail ? 'works' : viewName;
+      const navItems = ['works', 'installation', 'proposition', 'statement', 'about'];
+      navItems.forEach(item => {
+        const el = document.getElementById(`nav-${item}`);
+        if (el) {
+          el.classList.toggle('opacity-70', activeNav !== item);
+        }
+      });
+
+      updateHeaderTheme();
+    }
+
+    function navigateTo(target, scrollToGrid = false) {
+      switchView(target);
+      if (target === 'works' && scrollToGrid) {
+        scrollToWorksArchive();
+      } else {
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+      }
+    }
+
+    function scrollToWorksArchive() {
+      const archiveEl = document.getElementById('works-archive-section');
+      if (archiveEl) {
+        archiveEl.scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function copyEmail(email) {
+      const textarea = document.createElement('textarea');
+      textarea.value = email;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('Email copied to clipboard');
+      } catch (err) {
+        showToast('Unable to copy email');
+      }
+      document.body.removeChild(textarea);
+    }
+
+    function showToast(message) {
+      const toast = document.getElementById('toast');
+      if (!toast) return;
+      toast.textContent = message;
+      toast.classList.remove('opacity-0');
+      setTimeout(() => {
+        toast.classList.add('opacity-0');
+      }, 2200);
+    }
+
+    // Adaptive Header Theme: Transparent over Fullscreen Video / Detail Hero, Crisp White over Content
+    function updateHeaderTheme() {
+      const header = document.getElementById('site-header');
+      const heroSection = currentView === 'works'
+        ? document.getElementById('hero-video-section')
+        : (currentView === 'work-detail' ? document.getElementById('detail-hero-section') : null);
+
+      const isOverHero = heroSection && window.scrollY < (heroSection.offsetHeight - 72);
+
+      if (isOverHero) {
+        header.classList.add('bg-transparent', 'border-transparent');
+        header.classList.remove('bg-paper/95', 'backdrop-blur-sm', 'border-hairline');
+        if (currentView === 'work-detail') {
+          header.classList.add('text-ink');
+          header.classList.remove('text-paper');
+        } else {
+          header.classList.add('text-paper');
+          header.classList.remove('text-ink');
+        }
+      } else {
+        header.classList.remove('bg-transparent', 'text-paper', 'border-transparent');
+        header.classList.add('bg-paper/95', 'backdrop-blur-sm', 'text-ink', 'border-hairline');
+      }
+    }
+
+    window.addEventListener('scroll', updateHeaderTheme);
+    window.addEventListener('resize', updateHeaderTheme);
+
+    // Initialize initial render
+    renderFilters();
+    renderWorksGrid();
+    renderSecondaryGrids();
+    updateHeaderTheme();
+  </script>
+</body>
+</html>

@@ -121,16 +121,16 @@
   <div id="view-works" class="block">
     <!-- Fullscreen Working Process Video Section -->
     <section id="hero-video-section" class="relative w-full h-screen min-h-[560px] bg-[#161615] overflow-hidden select-none">
-      <video
+      <!-- YouTube Background Video Embed (object-cover equivalent scaling) -->
+      <iframe
         id="hero-video"
-        class="absolute inset-0 w-full h-full object-cover"
-        autoplay
-        muted
-        loop
-        playsinline
-        preload="auto">
-        <source src="./assets/joormm.start.mp4" type="video/mp4" />
-      </video>
+        class="absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2 w-[177.78vh] min-w-full h-[56.25vw] min-h-full pointer-events-none"
+        src="https://www.youtube.com/embed/3AgJLYIm0XA?autoplay=1&mute=1&loop=1&playlist=3AgJLYIm0XA&controls=0&showinfo=0&rel=0&modestbranding=1&playsinline=1&disablekb=1"
+        title="Joormm Studio Process Film"
+        frameborder="0"
+        allow="autoplay; encrypted-media"
+        allowfullscreen>
+      </iframe>
 
       <!-- Subtle Dark Scrim for Crisp Typography Legibility -->
       <div class="absolute inset-0 bg-gradient-to-b from-black/35 via-black/15 to-black/45 pointer-events-none"></div>

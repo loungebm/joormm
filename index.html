@@ -58,6 +58,31 @@
       transform: scale(1.012);
     }
 
+    .artwork-modal-backdrop {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+      background: #000;
+      transform: scaleY(0);
+      transform-origin: bottom;
+      opacity: 0;
+      transition: transform 500ms ease, opacity 500ms ease;
+    }
+
+    #artwork-modal.is-open .artwork-modal-backdrop {
+      transform: scaleY(1);
+      opacity: 1;
+    }
+
+    .artwork-modal-content {
+      opacity: 0;
+      transition: opacity 300ms ease;
+    }
+
+    #artwork-modal.is-content-visible .artwork-modal-content {
+      opacity: 1;
+    }
+
     /* Custom subtle scrollbar */
     ::-webkit-scrollbar {
       width: 6px;
@@ -400,9 +425,11 @@
     aria-modal="true"
     aria-labelledby="modal-title"
     onclick="closeArtworkModal(event)"
-    class="fixed inset-0 z-50 hidden bg-black text-paper flex flex-col justify-between p-5 sm:p-8 md:p-10 select-none">
+    class="fixed inset-0 z-50 hidden text-paper flex flex-col justify-between p-5 sm:p-8 md:p-10 select-none">
+    <div class="artwork-modal-backdrop" aria-hidden="true"></div>
+
     <!-- Top Bar: Close Button Only -->
-    <div class="flex items-center justify-end z-10">
+    <div class="artwork-modal-content flex items-center justify-end z-10">
       <button
         onclick="closeArtworkModal()"
         aria-label="Close modal"
@@ -412,7 +439,7 @@
     </div>
 
     <!-- Center Original Size Image -->
-    <div class="flex-1 flex items-center justify-center overflow-hidden my-3 sm:my-4">
+    <div class="artwork-modal-content relative z-10 flex-1 flex items-center justify-center overflow-hidden my-3 sm:my-4">
       <img
         id="modal-image"
         src=""
@@ -423,7 +450,7 @@
     </div>
 
     <!-- Bottom Caption: Title & Year, Material, Size (Centered) -->
-    <div class="text-center z-10 space-y-1">
+    <div class="artwork-modal-content relative z-10 text-center space-y-1">
       <h2 id="modal-title" class="text-[13px] sm:text-[14px] font-normal tracking-tight text-paper/95"></h2>
       <p id="modal-caption" class="text-[12px] sm:text-[13px] text-paper/65 tracking-tight"></p>
     </div>
@@ -804,9 +831,26 @@
       modalImg.src = work.modalImageUrl || work.imageUrl || fallbackUri;
       modalImg.alt = work.titleEn;
 
+      modal.classList.remove('is-open', 'is-content-visible');
       modal.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        if (!modal.classList.contains('hidden')) {
+          modal.classList.add('is-open');
+        }
+      });
       document.body.style.overflow = 'hidden';
     }
+
+    const artworkModal = document.getElementById('artwork-modal');
+    artworkModal.addEventListener('transitionend', (event) => {
+      if (
+        event.target.classList.contains('artwork-modal-backdrop') &&
+        event.propertyName === 'transform' &&
+        artworkModal.classList.contains('is-open')
+      ) {
+        artworkModal.classList.add('is-content-visible');
+      }
+    });
 
     /**
      * Closes the fullscreen black modal
@@ -814,6 +858,7 @@
     function closeArtworkModal(event) {
       if (event && event.target && event.target.id === 'modal-image') return;
       const modal = document.getElementById('artwork-modal');
+      modal.classList.remove('is-open', 'is-content-visible');
       modal.classList.add('hidden');
       document.body.style.overflow = '';
     }
